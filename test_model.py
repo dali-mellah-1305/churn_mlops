@@ -8,7 +8,7 @@ from common import load_split
 
 # Seuils minimaux fixés par l'équipe : un modèle en dessous ne doit pas être déployé
 MIN_ACCURACY = 0.80
-MIN_F1 = 0.40
+MIN_F1 = 0.50
 
 model = joblib.load("model.joblib")
 X_train, X_test, y_train, y_test = load_split()
