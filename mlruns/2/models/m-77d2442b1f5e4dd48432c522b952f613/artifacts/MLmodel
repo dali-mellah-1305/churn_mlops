@@ -1,0 +1,23 @@
+artifact_path: file:C:/Users/Dali-MSI/Downloads/MLOps/tp3_mlops/mlruns/2/models/m-77d2442b1f5e4dd48432c522b952f613/artifacts
+flavors:
+  python_function:
+    env:
+      conda: conda.yaml
+      virtualenv: python_env.yaml
+    loader_module: mlflow.sklearn
+    model_path: model.pkl
+    predict_fn: predict
+    python_version: 3.12.9
+  sklearn:
+    code: null
+    pickled_model: model.pkl
+    serialization_format: cloudpickle
+    sklearn_version: 1.9.1
+    skops_trusted_types: null
+mlflow_version: 3.17.2
+model_id: m-77d2442b1f5e4dd48432c522b952f613
+model_size_bytes: 10324797
+model_uuid: m-77d2442b1f5e4dd48432c522b952f613
+prompts: null
+run_id: bf828d32926c4875ae538bc697fe816a
+utc_time_created: '2026-10-26 13:35:35.274331'
