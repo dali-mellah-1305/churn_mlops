@@ -8,7 +8,7 @@ from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, Field
 
 app = FastAPI(title="API de prédiction du churn (Dali_Mellah TP3)")
-
+APP_VERSION = os.getenv("APP_VERSION", "dev")
 # Chargement une seule fois, au démarrage
 model = joblib.load("model.joblib")
 expected_columns = joblib.load("expected_columns.joblib")
@@ -36,8 +36,8 @@ def home():
 
 @app.get("/health")
 def health():
-    return {"status": "ok", "modele": best_run["run_name"], "f1": best_run["f1"]}
-
+    return {"status": "ok", "version": APP_VERSION,
+"modele": best_run["run_name"], "f1": best_run["f1"]}
 
 @app.post("/predict")
 def predict(data: CustomerData):
@@ -48,3 +48,5 @@ def predict(data: CustomerData):
         return {"prediction": pred, "probabilite_churn": round(proba, 4)}
     except Exception as e:
         raise HTTPException(status_code=400, detail=str(e))
+
+
